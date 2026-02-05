@@ -1,0 +1,24 @@
+[Unit]
+Description=My Custom Service
+After=network.target
+
+[Service]
+ExecStart=/usr/local/bin/my-custom-script.sh
+# Type=simple (default) - process started by ExecStart is the main process
+# Type=forking - parent process exits after starting the child process
+# Type=oneshot - process exits after performing a single action
+# Type=notify - process sends a notification to systemd when ready
+# Type=idle - process starts after all jobs are done
+
+# User=your_username  # Optional: specify the user to run the service as
+# Group=your_group   # Optional: specify the group to run the service as
+
+# Restart=on-failure # Optional: restart the service if it fails
+# RestartSec=5s      # Optional: wait 5 seconds before restarting
+
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
+
